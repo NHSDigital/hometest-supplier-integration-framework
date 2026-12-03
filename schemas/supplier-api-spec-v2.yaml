@@ -164,29 +164,6 @@ paths:
                             given: [MINNIE]
                             text: MINNIE MOUSE
                             use: official
-                    - fullUrl: urn:uuid:9df086ae-598d-436d-b0c0-d87954d5d135
-                      request:
-                        method: POST
-                        url: Specimen
-                      resource:
-                        resourceType: Specimen
-                        meta:
-                          profile:
-                            - https://fhir.hl7.org.uk/StructureDefinition/UKCore-Specimen
-                        status: available
-                        collection:
-                          bodySite:
-                            coding:
-                              - code: "20982000"
-                                display: Capillary
-                                system: http://snomed.info/sct
-                        subject:
-                          reference: urn:uuid:a9d98321-bfd1-4abd-8180-017228ad8b53
-                        type:
-                          coding:
-                            - code: "122554006"
-                              display: Capillary blood specimen
-                              system: http://snomed.info/sct
                     - fullUrl: urn:uuid:685c4a3a-5ac3-498d-9703-c81da7a5d9f4
                       request:
                         method: POST
@@ -227,8 +204,6 @@ paths:
                             type: Organization
                         requester:
                           reference: urn:uuid:528c4978-6d0d-45a5-9dda-40642b155012
-                        specimen:
-                          - reference: urn:uuid:9df086ae-598d-436d-b0c0-d87954d5d135
                         status: active
                         subject:
                           reference: urn:uuid:a9d98321-bfd1-4abd-8180-017228ad8b53
@@ -720,9 +695,9 @@ components:
     FHIRTransactionBundle:
       type: object
       description: >-
-        UK Core transaction Bundle order containing Organization, Patient, Specimen, and
-        ServiceRequest entries in that order. This is additive to the legacy standalone
-        ServiceRequest format. An NHS number is not required or expected in this Bundle.
+        UK Core transaction Bundle order containing Organization, Patient, and ServiceRequest
+        entries in that order. This is additive to the legacy standalone ServiceRequest format.
+        An NHS number is not required or expected in this Bundle.
         References between Bundle entries MUST resolve to an entry fullUrl; suppliers should
         accept urn:uuid references.
       required:
@@ -741,14 +716,13 @@ components:
           enum: [transaction]
         entry:
           type: array
-          minItems: 4
-          maxItems: 4
-          description: Organization, Patient, Specimen, and ServiceRequest transaction entries, in that order
+          minItems: 3
+          maxItems: 3
+          description: Organization, Patient, and ServiceRequest transaction entries, in that order
           items:
             oneOf:
               - $ref: '#/components/schemas/FHIRTransactionOrganizationEntry'
               - $ref: '#/components/schemas/FHIRTransactionPatientEntry'
-              - $ref: '#/components/schemas/FHIRTransactionSpecimenEntry'
               - $ref: '#/components/schemas/FHIRTransactionServiceRequestEntry'
 
     UKCoreBundleMeta:
@@ -771,7 +745,7 @@ components:
           enum: [POST]
         url:
           type: string
-          enum: [Organization, Patient, Specimen, ServiceRequest]
+          enum: [Organization, Patient, ServiceRequest]
 
     FHIRTransactionOrganizationEntry:
       type: object
@@ -868,50 +842,6 @@ components:
               items:
                 $ref: '#/components/schemas/FHIRHumanName'
 
-    FHIRTransactionSpecimenEntry:
-      type: object
-      required: [fullUrl, request, resource]
-      properties:
-        fullUrl:
-          type: string
-          format: uri
-        request:
-          allOf:
-            - $ref: '#/components/schemas/FHIRTransactionEntryRequest'
-            - properties:
-                url:
-                  type: string
-                  enum: [Specimen]
-        resource:
-          type: object
-          required: [resourceType, meta, subject, type]
-          properties:
-            resourceType:
-              type: string
-              enum: [Specimen]
-            meta:
-              type: object
-              required: [profile]
-              properties:
-                profile:
-                  type: array
-                  minItems: 1
-                  items:
-                    type: string
-                    enum: ["https://fhir.hl7.org.uk/StructureDefinition/UKCore-Specimen"]
-            status:
-              type: string
-              enum: [available, unavailable, unsatisfactory, entered-in-error]
-            collection:
-              type: object
-              properties:
-                bodySite:
-                  $ref: '#/components/schemas/FHIRCodeableConcept'
-            subject:
-              $ref: '#/components/schemas/FHIRReference'
-            type:
-              $ref: '#/components/schemas/FHIRCodeableConcept'
-
     FHIRTransactionServiceRequestEntry:
       type: object
       required: [fullUrl, request, resource]
@@ -928,7 +858,7 @@ components:
                   enum: [ServiceRequest]
         resource:
           type: object
-          required: [resourceType, meta, status, intent, category, code, subject, specimen]
+          required: [resourceType, meta, status, intent, category, code, subject]
           properties:
             resourceType:
               type: string
@@ -996,11 +926,6 @@ components:
                         enum: [Organization]
             requester:
               $ref: '#/components/schemas/FHIRReference'
-            specimen:
-              type: array
-              minItems: 1
-              items:
-                $ref: '#/components/schemas/FHIRReference'
             subject:
               $ref: '#/components/schemas/FHIRReference'
 

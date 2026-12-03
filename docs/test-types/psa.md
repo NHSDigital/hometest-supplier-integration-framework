@@ -46,6 +46,8 @@ The collection method **must** be present in `ServiceRequest.orderDetail` for
 acute transaction bundle PSA orders. Do not use the
 `Extension-UKCore-SpecimenCollectionMethod` extension for PSA. Suppliers must
 use the collection method to determine the kit variant to dispatch.
+The order Bundle does not require a separate `Specimen` entry or a
+`ServiceRequest.specimen` reference; `orderDetail` carries the collection method.
 
 The coding system is
 `https://hometest.service.nhs.uk/fhir/CodeSystem/specimen-collection-method`.
@@ -93,7 +95,8 @@ expectations remain **[TBD]**.
 
 1. The clinician submits a PSA order from their EPR to the HomeTest acute consumer API.
 2. HomeTest validates the order, schedules dispatch, and sends `POST /order` to the supplier.
-3. The supplier dispatches the kit to the address in `contained[Patient].address`.
+3. The supplier dispatches the kit to the address in the separate `Patient` entry in the
+   transaction Bundle, referenced by `ServiceRequest.subject`.
 4. The supplier posts status updates via the task endpoint as the order progresses.
 5. When the result is available, the supplier submits an `Observation` via `POST /results`.
 6. HomeTest routes the result back to the requesting clinician's EPR. **The supplier does not contact the patient.**
