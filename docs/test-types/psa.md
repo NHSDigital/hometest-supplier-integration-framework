@@ -1,6 +1,9 @@
 # PSA (Prostate-Specific Antigen) — Supplier Guidance
 
-> **Status: Work in progress.** This document provides a structural skeleton. Sections marked **[TBD]** require further clinical and operational input before supplier onboarding for PSA tests.
+> **Status: Work in progress.** This guidance describes the PSA integration between
+> the requesting clinician, HomeTest, and the supplier. Sections marked **[TBD]**
+> require further clinical and operational input before supplier onboarding for
+> PSA tests.
 
 ## Overview
 
@@ -23,19 +26,30 @@ PSA orders originate from a clinician in an acute or primary care setting via th
 
 ## Mandatory fields (beyond base spec)
 
+The general supplier API schema requirements still apply. The following
+additional requirements apply specifically to PSA orders and do not make these
+fields mandatory for other test types.
+
 ### `contained[Patient].telecom`
 
 **Not required.** Suppliers must not attempt to contact the patient directly for PSA orders. `telecom` will be absent from these orders. Supplier implementations must tolerate a `FHIRServiceRequest` where `telecom` is not present on the contained `Patient`.
 
 ### `contained[Patient].gender`
 
-`gender` will be present on PSA orders (sourced from the EPR). Suppliers should use this where relevant to test processing or result interpretation. **[TBD: confirm whether gender is required for PSA processing or informational only]**
+`gender` **must** be present on PSA orders and is sourced from the requesting
+clinician's EPR. Suppliers should use it where relevant to test processing or
+result interpretation.
 
 ### `ServiceRequest.orderDetail` — specimen collection method
 
-Acute transaction bundle PSA orders will include the collection method in `ServiceRequest.orderDetail`. Suppliers must use it to determine the kit variant to dispatch.
+The collection method **must** be present in `ServiceRequest.orderDetail` for
+acute transaction bundle PSA orders. Do not use the
+`Extension-UKCore-SpecimenCollectionMethod` extension for PSA. Suppliers must
+use the collection method to determine the kit variant to dispatch.
 
-The coding system is `https://hometest.service.nhs.uk/fhir/CodeSystem/specimen-collection-method`.
+The coding system is
+`https://hometest.service.nhs.uk/fhir/CodeSystem/specimen-collection-method`.
+These are HomeTest code values, not SNOMED CT codes.
 
 | Code | Display |
 |---|---|
@@ -73,13 +87,16 @@ The coding system is `https://hometest.service.nhs.uk/fhir/CodeSystem/specimen-c
 
 ## Order flow
 
-**[TBD: confirm end-to-end flow for clinician-initiated PSA orders, including any differences in status update expectations]**
+The main integration flow is clinician/EPR to HomeTest to supplier, with
+results routed back to the requesting clinician. Detailed status update
+expectations remain **[TBD]**.
 
-1. HomeTest platform receives order from EPR, validates, schedules dispatch, then sends `POST /order` to supplier
-2. Supplier dispatches kit to address in `contained[Patient].address`
-3. Supplier posts status updates via the task endpoint as the order progresses
-4. On result availability, supplier submits an `Observation` via `POST /results`
-5. HomeTest platform routes result back to the requesting clinician's EPR — **supplier does not contact the patient**
+1. The clinician submits a PSA order from their EPR to the HomeTest acute consumer API.
+2. HomeTest validates the order, schedules dispatch, and sends `POST /order` to the supplier.
+3. The supplier dispatches the kit to the address in `contained[Patient].address`.
+4. The supplier posts status updates via the task endpoint as the order progresses.
+5. When the result is available, the supplier submits an `Observation` via `POST /results`.
+6. HomeTest routes the result back to the requesting clinician's EPR. **The supplier does not contact the patient.**
 
 ---
 
