@@ -30,24 +30,32 @@ The general supplier API schema requirements still apply. The following
 additional requirements apply specifically to PSA orders and do not make these
 fields mandatory for other test types.
 
-### `contained[Patient].telecom`
+### `Patient.telecom`
 
-**Not required.** Suppliers must not attempt to contact the patient directly for PSA orders. `telecom` will be absent from these orders. Supplier implementations must tolerate a `FHIRServiceRequest` where `telecom` is not present on the contained `Patient`.
+**Not required for PSA.** Suppliers must not contact the patient directly.
+In a transaction Bundle, the Patient is a separate entry; in a standalone
+ServiceRequest, it is represented in `contained`. Patient contact details
+must not be treated as a supplier responsibility for PSA.
 
-### `contained[Patient].gender`
+### `Patient.gender`
 
 `gender` **must** be present on PSA orders and is sourced from the requesting
-clinician's EPR. Suppliers should use it where relevant to test processing or
-result interpretation.
+clinician's EPR. In a transaction Bundle, it belongs on the separate `Patient`
+entry; in a standalone ServiceRequest, it belongs on the contained Patient.
+
+### `Patient.birthDate`
+
+`birthDate` **must** be present for PSA orders and is sourced from the requesting
+clinician's EPR. In a transaction Bundle, it belongs on the separate `Patient`
+entry.
 
 ### `ServiceRequest.orderDetail` — specimen collection method
 
-The collection method **must** be present in `ServiceRequest.orderDetail` for
-acute transaction bundle PSA orders. Do not use the
-`Extension-UKCore-SpecimenCollectionMethod` extension for PSA. Suppliers must
-use the collection method to determine the kit variant to dispatch.
-The order Bundle does not require a separate `Specimen` entry or a
-`ServiceRequest.specimen` reference; `orderDetail` carries the collection method.
+For PSA orders sent as a transaction Bundle, the collection method **must** be
+present in `ServiceRequest.orderDetail`. Suppliers must use it to determine the
+kit variant. For this PSA transaction format, do not use the
+`Extension-UKCore-SpecimenCollectionMethod` extension and do not expect a
+separate `Specimen` entry or `ServiceRequest.specimen` reference.
 
 The coding system is
 `https://hometest.service.nhs.uk/fhir/CodeSystem/specimen-collection-method`.
