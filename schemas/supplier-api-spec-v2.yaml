@@ -42,7 +42,7 @@ paths:
                   description: Optional - requested scope (space-separated)
                   example: "orders results"
       responses:
-        '200':
+        "200":
           description: Access token issued successfully
           content:
             application/json:
@@ -65,7 +65,7 @@ paths:
                     type: string
                     description: Granted scopes (space-separated)
                     example: "orders results"
-        '400':
+        "400":
           description: Invalid request
           content:
             application/json:
@@ -74,12 +74,18 @@ paths:
                 properties:
                   error:
                     type: string
-                    enum: [invalid_request, invalid_client, invalid_grant, unsupported_grant_type]
+                    enum:
+                      [
+                        invalid_request,
+                        invalid_client,
+                        invalid_grant,
+                        unsupported_grant_type,
+                      ]
                     example: "invalid_request"
                   error_description:
                     type: string
                     example: "The request is missing a required parameter"
-        '401':
+        "401":
           description: Invalid client credentials
           content:
             application/json:
@@ -117,8 +123,8 @@ paths:
           application/fhir+json:
             schema:
               oneOf:
-                - $ref: '#/components/schemas/FHIRServiceRequest'
-                - $ref: '#/components/schemas/FHIRTransactionBundle'
+                - $ref: "#/components/schemas/FHIRServiceRequest"
+                - $ref: "#/components/schemas/FHIRTransactionBundle"
             examples:
               psa_ukcore_transaction_bundle:
                 summary: UK Core PSA transaction Bundle without an NHS number
@@ -157,8 +163,6 @@ paths:
                             postalCode: PL4 9EE
                         birthDate: "1987-10-05"
                         gender: female
-                        managingOrganization:
-                          reference: urn:uuid:528c4978-6d0d-45a5-9dda-40642b155012
                         name:
                           - family: MOUSE
                             given: [MINNIE]
@@ -208,22 +212,22 @@ paths:
                         subject:
                           reference: urn:uuid:a9d98321-bfd1-4abd-8180-017228ad8b53
       responses:
-        '201':
+        "201":
           description: Order received and processed successfully
           content:
             application/fhir+json:
               schema:
-                $ref: '#/components/schemas/FHIRServiceRequest'
-        '400':
-          $ref: '#/components/responses/BadRequest'
-        '422':
-          $ref: '#/components/responses/UnprocessableEntity'
-        '409':
+                $ref: "#/components/schemas/FHIRServiceRequest"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "409":
           description: Business rule conflict - order cannot be processed
           content:
             application/fhir+json:
               schema:
-                $ref: '#/components/schemas/FHIROperationOutcome'
+                $ref: "#/components/schemas/FHIROperationOutcome"
               examples:
                 test_not_available:
                   summary: Test not available
@@ -310,12 +314,12 @@ paths:
             format: uuid
             example: "550e8400-e29b-41d4-a716-446655440000"
       responses:
-        '200':
+        "200":
           description: Results retrieved successfully
           content:
             application/fhir+json:
               schema:
-                $ref: '#/components/schemas/FHIRBundleSearchsetResultsBundle'
+                $ref: "#/components/schemas/FHIRBundleSearchsetResultsBundle"
               examples:
                 hiv_negative:
                   summary: HIV antigen test — negative result
@@ -513,18 +517,18 @@ paths:
                                 status: "completed"
                                 reasonReference:
                                   - reference: "urn:uuid:550e8400-e29b-41d4-a716-446655440002"
-        '400':
+        "400":
           description: Invalid request - FHIR OperationOutcome
           content:
             application/fhir+json:
               schema:
-                $ref: '#/components/schemas/FHIROperationOutcome'
-        '404':
+                $ref: "#/components/schemas/FHIROperationOutcome"
+        "404":
           description: No results found for the specified order
           content:
             application/fhir+json:
               schema:
-                $ref: '#/components/schemas/FHIROperationOutcome'
+                $ref: "#/components/schemas/FHIROperationOutcome"
 
 components:
   schemas:
@@ -559,20 +563,43 @@ components:
               minItems: 1
               items:
                 type: string
-              example: ["https://fhir.hl7.org.uk/StructureDefinition/UKCore-ServiceRequest"]
+              example:
+                [
+                  "https://fhir.hl7.org.uk/StructureDefinition/UKCore-ServiceRequest",
+                ]
         status:
           type: string
           description: Status of the service request
-          enum: [draft, active, on-hold, revoked, completed, entered-in-error, unknown]
+          enum:
+            [
+              draft,
+              active,
+              on-hold,
+              revoked,
+              completed,
+              entered-in-error,
+              unknown,
+            ]
           example: "active"
         intent:
           type: string
           description: Intent of the service request
-          enum: [proposal, plan, directive, order, original-order, reflex-order, filler-order, instance-order, option]
+          enum:
+            [
+              proposal,
+              plan,
+              directive,
+              order,
+              original-order,
+              reflex-order,
+              filler-order,
+              instance-order,
+              option,
+            ]
           example: "order"
         code:
           allOf:
-            - $ref: '#/components/schemas/FHIRCodeableConcept'
+            - $ref: "#/components/schemas/FHIRCodeableConcept"
             - description: What is being requested/ordered (SNOMED CT)
               example:
                 coding:
@@ -608,12 +635,15 @@ components:
                     description: UK Core profile URL(s) this resource conforms to
                     items:
                       type: string
-                    example: ["https://fhir.hl7.org.uk/StructureDefinition/UKCore-Patient"]
+                    example:
+                      [
+                        "https://fhir.hl7.org.uk/StructureDefinition/UKCore-Patient",
+                      ]
               name:
                 type: array
                 description: Patient name(s)
                 items:
-                  $ref: '#/components/schemas/FHIRHumanName'
+                  $ref: "#/components/schemas/FHIRHumanName"
               gender:
                 type: string
                 description: Administrative gender of the patient
@@ -627,12 +657,12 @@ components:
                   phone entry. Email is optional. See test-type guidance in docs/test-types/.
                 minItems: 1
                 items:
-                  $ref: '#/components/schemas/FHIRContactPoint'
+                  $ref: "#/components/schemas/FHIRContactPoint"
               address:
                 type: array
                 description: Patient address(es) - FHIR compliant
                 items:
-                  $ref: '#/components/schemas/FHIRAddress'
+                  $ref: "#/components/schemas/FHIRAddress"
               birthDate:
                 type: string
                 format: date
@@ -640,7 +670,7 @@ components:
                 example: "1985-03-15"
         subject:
           allOf:
-            - $ref: '#/components/schemas/FHIRReference'
+            - $ref: "#/components/schemas/FHIRReference"
             - description: Reference to Patient - use contained resource reference
               example:
                 reference: "#patient-1"
@@ -648,10 +678,10 @@ components:
           type: array
           description: Requested performer (this supplier)
           items:
-            $ref: '#/components/schemas/FHIRReference'
+            $ref: "#/components/schemas/FHIRReference"
         requester:
           allOf:
-            - $ref: '#/components/schemas/FHIRReference'
+            - $ref: "#/components/schemas/FHIRReference"
             - description: Organization or practitioner that initiated the request
         authoredOn:
           type: string
@@ -678,7 +708,7 @@ components:
                 example: "https://fhir.hl7.org.uk/StructureDefinition/Extension-UKCore-SpecimenCollectionMethod"
               valueCodeableConcept:
                 allOf:
-                  - $ref: '#/components/schemas/FHIRCodeableConcept'
+                  - $ref: "#/components/schemas/FHIRCodeableConcept"
                   - description: Coded value for the extension
                     example:
                       coding:
@@ -690,7 +720,7 @@ components:
           type: array
           description: Free-text clinical notes from the requesting clinician
           items:
-            $ref: '#/components/schemas/FHIRAnnotation'
+            $ref: "#/components/schemas/FHIRAnnotation"
 
     FHIRTransactionBundle:
       type: object
@@ -710,7 +740,7 @@ components:
           type: string
           enum: [Bundle]
         meta:
-          $ref: '#/components/schemas/UKCoreBundleMeta'
+          $ref: "#/components/schemas/UKCoreBundleMeta"
         type:
           type: string
           enum: [transaction]
@@ -721,9 +751,9 @@ components:
           description: Organization, Patient, and ServiceRequest transaction entries, in that order
           items:
             oneOf:
-              - $ref: '#/components/schemas/FHIRTransactionOrganizationEntry'
-              - $ref: '#/components/schemas/FHIRTransactionPatientEntry'
-              - $ref: '#/components/schemas/FHIRTransactionServiceRequestEntry'
+              - $ref: "#/components/schemas/FHIRTransactionOrganizationEntry"
+              - $ref: "#/components/schemas/FHIRTransactionPatientEntry"
+              - $ref: "#/components/schemas/FHIRTransactionServiceRequestEntry"
 
     UKCoreBundleMeta:
       type: object
@@ -756,7 +786,7 @@ components:
           format: uri
         request:
           allOf:
-            - $ref: '#/components/schemas/FHIRTransactionEntryRequest'
+            - $ref: "#/components/schemas/FHIRTransactionEntryRequest"
             - properties:
                 url:
                   type: string
@@ -777,12 +807,15 @@ components:
                   minItems: 1
                   items:
                     type: string
-                    enum: ["https://fhir.hl7.org.uk/StructureDefinition/UKCore-Organization"]
+                    enum:
+                      [
+                        "https://fhir.hl7.org.uk/StructureDefinition/UKCore-Organization",
+                      ]
             identifier:
               type: array
               minItems: 1
               items:
-                $ref: '#/components/schemas/FHIRBundleIdentifier'
+                $ref: "#/components/schemas/FHIRBundleIdentifier"
 
     FHIRTransactionPatientEntry:
       type: object
@@ -793,7 +826,7 @@ components:
           format: uri
         request:
           allOf:
-            - $ref: '#/components/schemas/FHIRTransactionEntryRequest'
+            - $ref: "#/components/schemas/FHIRTransactionEntryRequest"
             - properties:
                 url:
                   type: string
@@ -803,7 +836,7 @@ components:
           description: |
             Whilst the patients date of birth and gender are optional in the schema, they are required for PSA orders.
             However they might not be in the future for other tests.
-          required: [resourceType, meta, address, managingOrganization, name]
+          required: [resourceType, meta, address, name]
           properties:
             resourceType:
               type: string
@@ -817,12 +850,15 @@ components:
                   minItems: 1
                   items:
                     type: string
-                    enum: ["https://fhir.hl7.org.uk/StructureDefinition/UKCore-Patient"]
+                    enum:
+                      [
+                        "https://fhir.hl7.org.uk/StructureDefinition/UKCore-Patient",
+                      ]
             address:
               type: array
               minItems: 1
               items:
-                $ref: '#/components/schemas/FHIRAddress'
+                $ref: "#/components/schemas/FHIRAddress"
             birthDate:
               type: string
               format: date
@@ -831,16 +867,14 @@ components:
               enum: [male, female, other, unknown]
             identifier:
               type: array
-              description: Optional non-NHS identifier; do not include an NHS number in this order Bundle.
+              description: NHS number is required for all transaction Bundle orders.
               items:
-                $ref: '#/components/schemas/FHIRBundleIdentifier'
-            managingOrganization:
-              $ref: '#/components/schemas/FHIRReference'
+                $ref: "#/components/schemas/FHIRBundleIdentifier"
             name:
               type: array
               minItems: 1
               items:
-                $ref: '#/components/schemas/FHIRHumanName'
+                $ref: "#/components/schemas/FHIRHumanName"
 
     FHIRTransactionServiceRequestEntry:
       type: object
@@ -851,14 +885,15 @@ components:
           format: uri
         request:
           allOf:
-            - $ref: '#/components/schemas/FHIRTransactionEntryRequest'
+            - $ref: "#/components/schemas/FHIRTransactionEntryRequest"
             - properties:
                 url:
                   type: string
                   enum: [ServiceRequest]
         resource:
           type: object
-          required: [resourceType, meta, status, intent, category, code, subject]
+          required:
+            [resourceType, meta, status, intent, category, code, subject]
           properties:
             resourceType:
               type: string
@@ -872,19 +907,42 @@ components:
                   minItems: 1
                   items:
                     type: string
-                    enum: ["https://fhir.hl7.org.uk/StructureDefinition/UKCore-ServiceRequest"]
+                    enum:
+                      [
+                        "https://fhir.hl7.org.uk/StructureDefinition/UKCore-ServiceRequest",
+                      ]
             status:
               type: string
-              enum: [draft, active, on-hold, revoked, completed, entered-in-error, unknown]
+              enum:
+                [
+                  draft,
+                  active,
+                  on-hold,
+                  revoked,
+                  completed,
+                  entered-in-error,
+                  unknown,
+                ]
             intent:
               type: string
-              enum: [proposal, plan, directive, order, original-order, reflex-order, filler-order, instance-order, option]
+              enum:
+                [
+                  proposal,
+                  plan,
+                  directive,
+                  order,
+                  original-order,
+                  reflex-order,
+                  filler-order,
+                  instance-order,
+                  option,
+                ]
             category:
               type: array
               items:
-                $ref: '#/components/schemas/FHIRCodeableConcept'
+                $ref: "#/components/schemas/FHIRCodeableConcept"
             code:
-              $ref: '#/components/schemas/FHIRCodeableConcept'
+              $ref: "#/components/schemas/FHIRCodeableConcept"
             orderDetail:
               type: array
               description: >-
@@ -892,7 +950,7 @@ components:
                 method using the HomeTest specimen-collection-method code system. Supported
                 codes are fingerprick and transdermal; see docs/test-types/psa.md.
               items:
-                $ref: '#/components/schemas/FHIRCodeableConcept'
+                $ref: "#/components/schemas/FHIRCodeableConcept"
               example:
                 - coding:
                     - system: "https://hometest.service.nhs.uk/fhir/CodeSystem/specimen-collection-method"
@@ -904,11 +962,11 @@ components:
                 Include Extension-UKCore-SpecimenCollectionMethod when required by the ordered
                 test type; see docs/test-types/ for per-test guidance.
               items:
-                $ref: '#/components/schemas/UKCoreSpecimenCollectionMethodExtension'
+                $ref: "#/components/schemas/UKCoreSpecimenCollectionMethodExtension"
             identifier:
               type: array
               items:
-                $ref: '#/components/schemas/FHIRBundleIdentifier'
+                $ref: "#/components/schemas/FHIRBundleIdentifier"
             performer:
               type: array
               description: >-
@@ -916,7 +974,7 @@ components:
                 relative reference form Organization/{ODS code}.
               items:
                 allOf:
-                  - $ref: '#/components/schemas/FHIRReference'
+                  - $ref: "#/components/schemas/FHIRReference"
                   - properties:
                       reference:
                         type: string
@@ -925,20 +983,20 @@ components:
                         type: string
                         enum: [Organization]
             requester:
-              $ref: '#/components/schemas/FHIRReference'
+              $ref: "#/components/schemas/FHIRReference"
             subject:
-              $ref: '#/components/schemas/FHIRReference'
+              $ref: "#/components/schemas/FHIRReference"
 
     FHIRBundleIdentifier:
       type: object
       required: [value]
       properties:
         assigner:
-          $ref: '#/components/schemas/FHIRReference'
+          $ref: "#/components/schemas/FHIRReference"
         system:
           type: string
         type:
-          $ref: '#/components/schemas/FHIRCodeableConcept'
+          $ref: "#/components/schemas/FHIRCodeableConcept"
         use:
           type: string
           enum: [usual, official, temp, secondary, old]
@@ -951,9 +1009,12 @@ components:
       properties:
         url:
           type: string
-          enum: ["https://fhir.hl7.org.uk/StructureDefinition/Extension-UKCore-SpecimenCollectionMethod"]
+          enum:
+            [
+              "https://fhir.hl7.org.uk/StructureDefinition/Extension-UKCore-SpecimenCollectionMethod",
+            ]
         valueCodeableConcept:
-          $ref: '#/components/schemas/FHIRCodeableConcept'
+          $ref: "#/components/schemas/FHIRCodeableConcept"
 
     FHIRObservation:
       type: object
@@ -989,23 +1050,36 @@ components:
               minItems: 1
               items:
                 type: string
-              example: ["https://fhir.hl7.org.uk/StructureDefinition/UKCore-Observation"]
+              example:
+                [
+                  "https://fhir.hl7.org.uk/StructureDefinition/UKCore-Observation",
+                ]
         basedOn:
           type: array
           description: Reference to the ServiceRequest this observation fulfills
           items:
-            $ref: '#/components/schemas/FHIRReference'
+            $ref: "#/components/schemas/FHIRReference"
         status:
           type: string
           description: Status of the observation result
-          enum: [registered, preliminary, final, amended, corrected, cancelled, entered-in-error, unknown]
+          enum:
+            [
+              registered,
+              preliminary,
+              final,
+              amended,
+              corrected,
+              cancelled,
+              entered-in-error,
+              unknown,
+            ]
           example: "final"
         category:
           type: array
           description: Category of the observation (should be laboratory/Laboratory for observation category)
           minItems: 1
           items:
-            $ref: '#/components/schemas/FHIRObservationCoding'
+            $ref: "#/components/schemas/FHIRObservationCoding"
           example:
             - coding:
                 - system: "http://terminology.hl7.org/CodeSystem/observation-category"
@@ -1014,7 +1088,7 @@ components:
               text: "Laboratory"
         code:
           allOf:
-            - $ref: '#/components/schemas/FHIRCodeableConcept'
+            - $ref: "#/components/schemas/FHIRCodeableConcept"
             - description: Type of observation (SNOMED CT or LOINC)
               example:
                 coding:
@@ -1024,7 +1098,7 @@ components:
                 text: "HIV antigen test"
         subject:
           allOf:
-            - $ref: '#/components/schemas/FHIRReference'
+            - $ref: "#/components/schemas/FHIRReference"
             - description: Patient reference for matching with service request - PII removed for results
               example:
                 reference: "Patient/123e4567-e89b-12d3-a456-426614174000"
@@ -1042,15 +1116,15 @@ components:
           type: array
           description: Who is responsible for the observation
           items:
-            $ref: '#/components/schemas/FHIRReference'
+            $ref: "#/components/schemas/FHIRReference"
         interpretation:
           type: array
           description: Clinical interpretation of the observation (e.g., Normal, Abnormal, Positive, Negative)
           items:
-            $ref: '#/components/schemas/FHIRCodeableConcept'
+            $ref: "#/components/schemas/FHIRCodeableConcept"
         valueCodeableConcept:
           allOf:
-            - $ref: '#/components/schemas/FHIRCodeableConcept'
+            - $ref: "#/components/schemas/FHIRCodeableConcept"
             - description: >-
                 Actual result as a coded concept (for qualitative results, e.g. HIV detected/not detected).
                 Exactly one of valueCodeableConcept or valueQuantity must be present —
@@ -1062,7 +1136,7 @@ components:
                     display: "Not detected"
         valueQuantity:
           allOf:
-            - $ref: '#/components/schemas/FHIRQuantity'
+            - $ref: "#/components/schemas/FHIRQuantity"
             - description: >-
                 Actual result as a measured quantity (for quantitative results, e.g. PSA level in ng/mL).
                 Exactly one of valueQuantity or valueCodeableConcept must be present —
@@ -1083,7 +1157,7 @@ components:
             properties:
               low:
                 allOf:
-                  - $ref: '#/components/schemas/FHIRQuantity'
+                  - $ref: "#/components/schemas/FHIRQuantity"
                   - description: Lower bound of the reference range (inclusive)
                     example:
                       value: 0
@@ -1092,7 +1166,7 @@ components:
                       code: "ng/mL"
               high:
                 allOf:
-                  - $ref: '#/components/schemas/FHIRQuantity'
+                  - $ref: "#/components/schemas/FHIRQuantity"
                   - description: Upper bound of the reference range (inclusive)
                     example:
                       value: 4.0
@@ -1101,7 +1175,7 @@ components:
                       code: "ng/mL"
               type:
                 allOf:
-                  - $ref: '#/components/schemas/FHIRCodeableConcept'
+                  - $ref: "#/components/schemas/FHIRCodeableConcept"
                   - description: Reference range qualifier (normal, therapeutic, etc.)
                     example:
                       coding:
@@ -1113,7 +1187,7 @@ components:
                 type: array
                 description: Population this range applies to (e.g. age group, sex)
                 items:
-                  $ref: '#/components/schemas/FHIRCodeableConcept'
+                  $ref: "#/components/schemas/FHIRCodeableConcept"
               text:
                 type: string
                 description: Free text description of the reference range
@@ -1152,11 +1226,44 @@ components:
               code:
                 type: string
                 description: Error or warning code
-                enum: [invalid, structure, required, value, invariant, security, login, unknown, expired, forbidden, suppressed, processing, not-supported, duplicate, multiple-matches, not-found, deleted, too-long, code-invalid, extension, too-costly, business-rule, conflict, transient, lock-error, no-store, exception, timeout, incomplete, throttled, informational]
+                enum:
+                  [
+                    invalid,
+                    structure,
+                    required,
+                    value,
+                    invariant,
+                    security,
+                    login,
+                    unknown,
+                    expired,
+                    forbidden,
+                    suppressed,
+                    processing,
+                    not-supported,
+                    duplicate,
+                    multiple-matches,
+                    not-found,
+                    deleted,
+                    too-long,
+                    code-invalid,
+                    extension,
+                    too-costly,
+                    business-rule,
+                    conflict,
+                    transient,
+                    lock-error,
+                    no-store,
+                    exception,
+                    timeout,
+                    incomplete,
+                    throttled,
+                    informational,
+                  ]
                 example: "invalid"
               details:
                 allOf:
-                  - $ref: '#/components/schemas/FHIRCodeableConcept'
+                  - $ref: "#/components/schemas/FHIRCodeableConcept"
                   - description: Additional details about the error
                     example:
                       text: "Invalid postcode format provided"
@@ -1202,7 +1309,7 @@ components:
           type: array
           description: Code defined by a terminology system
           items:
-            $ref: '#/components/schemas/FHIRCoding'
+            $ref: "#/components/schemas/FHIRCoding"
         text:
           type: string
           description: Plain text representation of the concept
@@ -1352,9 +1459,9 @@ components:
           type: array
           description: Code defined by a terminology system
           items:
-            $ref: '#/components/schemas/FHIRCoding'
+            $ref: "#/components/schemas/FHIRCoding"
         text:
-          $ref: '#/components/schemas/FHIRObservationCodingText'
+          $ref: "#/components/schemas/FHIRObservationCodingText"
       example:
         coding:
           - system: "http://terminology.hl7.org/CodeSystem/observation-category"
@@ -1435,7 +1542,7 @@ components:
                 format: uri
                 example: "urn:uuid:42631cc0-6ca7-4460-a9d2-88b5c95f9f89"
               resource:
-                $ref: '#/components/schemas/FHIRBundleResults'
+                $ref: "#/components/schemas/FHIRBundleResults"
     FHIRBundleResults:
       type: object
       description: FHIR Bundle of type 'collection' containing DiagnosticReport, Observation, and Communication resources for a single test result
@@ -1474,15 +1581,15 @@ components:
                 example: "urn:uuid:36716694-601b-4ad2-99e3-befb78d846ef"
               resource:
                 oneOf:
-                  - $ref: '#/components/schemas/FHIRDiagnosticReport'
-                  - $ref: '#/components/schemas/FHIRObservation'
-                  - $ref: '#/components/schemas/FHIRCommunication'
+                  - $ref: "#/components/schemas/FHIRDiagnosticReport"
+                  - $ref: "#/components/schemas/FHIRObservation"
+                  - $ref: "#/components/schemas/FHIRCommunication"
                 discriminator:
                   propertyName: resourceType
                   mapping:
-                    DiagnosticReport: '#/components/schemas/FHIRDiagnosticReport'
-                    Observation: '#/components/schemas/FHIRObservation'
-                    Communication: '#/components/schemas/FHIRCommunication'
+                    DiagnosticReport: "#/components/schemas/FHIRDiagnosticReport"
+                    Observation: "#/components/schemas/FHIRObservation"
+                    Communication: "#/components/schemas/FHIRCommunication"
     FHIRDiagnosticReport:
       type: object
       description: FHIR DiagnosticReport resource grouping observations for a test result
@@ -1510,7 +1617,7 @@ components:
           type: array
           description: Reference to the ServiceRequest this DiagnosticReport fulfills
           items:
-            $ref: '#/components/schemas/FHIRReference'
+            $ref: "#/components/schemas/FHIRReference"
         status:
           type: string
           description: Status of the diagnostic report
@@ -1521,7 +1628,7 @@ components:
           description: Category of the report — use LAB/Laboratory for test results
           minItems: 1
           items:
-            $ref: '#/components/schemas/FHIRCodeableConcept'
+            $ref: "#/components/schemas/FHIRCodeableConcept"
           example:
             - coding:
                 - system: "http://terminology.hl7.org/CodeSystem/v2-0074"
@@ -1530,7 +1637,7 @@ components:
               text: "Laboratory"
         code:
           allOf:
-            - $ref: '#/components/schemas/FHIRCodeableConcept'
+            - $ref: "#/components/schemas/FHIRCodeableConcept"
             - description: Always use SNOMED CT 721981007 — Diagnostic studies report
               example:
                 coding:
@@ -1540,7 +1647,7 @@ components:
                 text: "Diagnostic studies report"
         subject:
           allOf:
-            - $ref: '#/components/schemas/FHIRReference'
+            - $ref: "#/components/schemas/FHIRReference"
             - description: Patient reference — PII removed for results
               example:
                 reference: "Patient/123e4567-e89b-12d3-a456-426614174000"
@@ -1558,12 +1665,12 @@ components:
           type: array
           description: Organisation responsible for the report
           items:
-            $ref: '#/components/schemas/FHIRReference'
+            $ref: "#/components/schemas/FHIRReference"
         result:
           type: array
           description: References to the Observation resources that are part of this report
           items:
-            $ref: '#/components/schemas/FHIRReference'
+            $ref: "#/components/schemas/FHIRReference"
     FHIRCommunication:
       type: object
       description: FHIR Communication resource recording whether clinical contact was made with the patient
@@ -1594,14 +1701,14 @@ components:
           type: array
           description: Reference to the Observation this communication relates to
           items:
-            $ref: '#/components/schemas/FHIRReference'
+            $ref: "#/components/schemas/FHIRReference"
   responses:
     BadRequest:
       description: Bad request - invalid parameters
       content:
         application/fhir+json:
           schema:
-            $ref: '#/components/schemas/FHIROperationOutcome'
+            $ref: "#/components/schemas/FHIROperationOutcome"
           example:
             resourceType: "OperationOutcome"
             issue:
@@ -1616,7 +1723,7 @@ components:
       content:
         application/fhir+json:
           schema:
-            $ref: '#/components/schemas/FHIROperationOutcome'
+            $ref: "#/components/schemas/FHIROperationOutcome"
           example:
             resourceType: "OperationOutcome"
             issue:

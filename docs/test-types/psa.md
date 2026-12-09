@@ -30,13 +30,6 @@ The general supplier API schema requirements still apply. The following
 additional requirements apply specifically to PSA orders and do not make these
 fields mandatory for other test types.
 
-### `Patient.telecom`
-
-**Not required for PSA.** Suppliers must not contact the patient directly.
-In a transaction Bundle, the Patient is a separate entry; in a standalone
-ServiceRequest, it is represented in `contained`. Patient contact details
-must not be treated as a supplier responsibility for PSA.
-
 ### `Patient.gender`
 
 `gender` **must** be present on PSA orders and is sourced from the requesting
@@ -53,9 +46,7 @@ entry.
 
 For PSA orders sent as a transaction Bundle, the collection method **must** be
 present in `ServiceRequest.orderDetail`. Suppliers must use it to determine the
-kit variant. For this PSA transaction format, do not use the
-`Extension-UKCore-SpecimenCollectionMethod` extension and do not expect a
-separate `Specimen` entry or `ServiceRequest.specimen` reference.
+kit variant.
 
 The coding system is
 `https://hometest.service.nhs.uk/fhir/CodeSystem/specimen-collection-method`.
