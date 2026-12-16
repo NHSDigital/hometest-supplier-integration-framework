@@ -102,6 +102,18 @@ expectations remain **[TBD]**.
 
 ---
 
+## Order status updates
+
+For an acute status update, include a Patient in `Task.contained` and refer to
+it in `Task.for.reference` using `#` followed by the Patient's `id`. Include
+the NHS number and date of birth; both must match the patient on the order.
+The supplier does not need HomeTest's patient GUID for this representation.
+
+See the [acute dispatched Task example](../../examples/fhir/psa/reference/task_update_dispatched.example.json).
+Existing HIV status updates can continue to use a `Patient/<guid>` reference.
+
+---
+
 ## Result requirements
 
 PSA is a **quantitative** test — the result is a numeric concentration value, not a coded qualitative finding. Suppliers must use `valueQuantity`, not `valueCodeableConcept`.

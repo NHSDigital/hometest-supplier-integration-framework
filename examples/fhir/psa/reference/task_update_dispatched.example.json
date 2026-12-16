@@ -1,0 +1,36 @@
+{
+  "resourceType": "Task",
+  "contained": [
+    {
+      "resourceType": "Patient",
+      "id": "patient",
+      "identifier": [
+        {
+          "system": "https://fhir.nhs.uk/Id/nhs-number",
+          "value": "0000000000"
+        }
+      ],
+      "birthDate": "2000-01-01"
+    }
+  ],
+  "identifier": [
+    {
+      "system": "https://fhir.hometest.nhs.uk/Id/order-uid",
+      "value": "550e8400-e29b-41d4-a716-446655440000"
+    }
+  ],
+  "basedOn": [
+    {
+      "reference": "ServiceRequest/550e8400-e29b-41d4-a716-446655440000"
+    }
+  ],
+  "status": "in-progress",
+  "businessStatus": {
+    "text": "dispatched"
+  },
+  "intent": "order",
+  "for": {
+    "reference": "#patient"
+  },
+  "lastModified": "2025-11-04T10:35:00Z"
+}
