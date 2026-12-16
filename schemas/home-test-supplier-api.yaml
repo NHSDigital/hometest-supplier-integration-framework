@@ -201,6 +201,13 @@ paths:
 
         The status update must refer to an existing HomeTest order.
 
+        For an acute order, identify the patient in `Task.contained` and reference
+        that Patient from `Task.for` using `#` followed by the Patient's `id`.
+        The Patient must include an NHS number and date of birth. Both must match
+        the patient associated with the order; otherwise the update is rejected.
+
+        Existing HIV updates can continue to use `Patient/<guid>` in `Task.for`.
+
         Use `businessStatus.text` for the HomeTest-specific supplier state. Use `Task.status` for the standard FHIR task state.
 
         ## Responses
@@ -234,6 +241,8 @@ paths:
             examples:
               FHIRTaskExample:
                 $ref: "#/components/examples/FHIRTaskExample"
+              AcuteFHIRTaskExample:
+                $ref: "#/components/examples/AcuteFHIRTaskExample"
       responses:
         "200":
           description: Status updated successfully
@@ -635,6 +644,13 @@ components:
               items:
                 type: string
               example: ["https://fhir.hl7.org.uk/StructureDefinition/UKCore-Task"]
+        contained:
+          type: array
+          description: >-
+            Patient resources contained in this Task. For an acute update,
+            Task.for must reference the intended Patient by its local id.
+          items:
+            $ref: "#/components/schemas/FHIRTaskPatient"
         identifier:
           type: array
           description: Task Instance Identifier
@@ -677,7 +693,9 @@ components:
         for:
           allOf:
             - $ref: "#/components/schemas/FHIRReference"
-            - description: Beneficiary of the Task
+            - description: >-
+                Beneficiary of the Task. Use Patient/<guid> for an existing
+                patient GUID reference, or #<id> for a Patient in contained.
               example:
                 reference: "Patient/123e4567-e89b-12d3-a456-426614174000"
         authoredOn:
@@ -696,6 +714,38 @@ components:
             - description: Responsible individual for the task
               example:
                 reference: "Organization/SUP001"
+    FHIRTaskPatient:
+      type: object
+      description: Patient contained in an acute order status Task
+      required:
+        - resourceType
+        - id
+        - identifier
+        - birthDate
+      properties:
+        resourceType:
+          type: string
+          enum: [Patient]
+        id:
+          type: string
+          description: Local id referenced by Task.for using # followed by this id
+          pattern: '^[A-Za-z0-9.-]{1,64}$'
+          example: "patient"
+        identifier:
+          type: array
+          minItems: 1
+          description: >-
+            Must include an NHS number identifier with system
+            https://fhir.nhs.uk/Id/nhs-number and a 10-digit value.
+          items:
+            allOf:
+              - $ref: "#/components/schemas/FHIRIdentifier"
+              - required: [value]
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth, which must match the patient on the order
+          example: "2000-01-01"
     FHIROperationOutcome:
       type: object
       description: FHIR OperationOutcome resource for reporting errors and warnings
@@ -1169,6 +1219,29 @@ components:
         owner:
           reference: "Organization/SUP001"
           display: "Test Supplier Ltd"
+    AcuteFHIRTaskExample:
+      summary: Acute order dispatched update with a contained Patient
+      value:
+        resourceType: "Task"
+        contained:
+          - resourceType: "Patient"
+            id: "patient"
+            identifier:
+              - system: "https://fhir.nhs.uk/Id/nhs-number"
+                value: "0000000000"
+            birthDate: "2000-01-01"
+        identifier:
+          - system: "https://fhir.hometest.nhs.uk/Id/order-uid"
+            value: "550e8400-e29b-41d4-a716-446655440000"
+        basedOn:
+          - reference: "ServiceRequest/550e8400-e29b-41d4-a716-446655440000"
+        status: "in-progress"
+        businessStatus:
+          text: "dispatched"
+        intent: "order"
+        for:
+          reference: "#patient"
+        lastModified: "2025-11-04T10:35:00Z"
   responses:
     BadRequest:
       description: Bad request - invalid parameters
