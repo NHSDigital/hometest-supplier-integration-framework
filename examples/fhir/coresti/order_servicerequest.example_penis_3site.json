@@ -150,10 +150,10 @@
         "method": "POST",
         "url": "ServiceRequest"
       },
-      "fullUrl": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5",
+      "fullUrl": "urn:uuid:7db4f9e4-7f44-4582-ac5b-9c18af44cc46",
       "resource": {
         "resourceType": "ServiceRequest",
-        "id": "e8395ba4-a624-40dc-9adf-d84f61e851a5",
+        "id": "7db4f9e4-7f44-4582-ac5b-9c18af44cc46",
         "text": {
           "status": "generated",
           "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">ServiceRequest: Neisseria gonorrhoeae nucleic acid assay</div>"
@@ -216,10 +216,10 @@
         "method": "POST",
         "url": "ServiceRequest"
       },
-      "fullUrl": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5",
+      "fullUrl": "urn:uuid:8909309c-1aec-48b1-a78c-3a900b13ce33",
       "resource": {
         "resourceType": "ServiceRequest",
-        "id": "e8395ba4-a624-40dc-9adf-d84f61e851a5",
+        "id": "8909309c-1aec-48b1-a78c-3a900b13ce33",
         "text": {
           "status": "generated",
           "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">ServiceRequest: Syphilis screening (EIA)</div>"
@@ -276,13 +276,13 @@
         "method": "POST",
         "url": "ServiceRequest"
       },
-      "fullUrl": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5",
+      "fullUrl": "urn:uuid:941f3feb-1c5d-47d2-8f8b-5a5151c2792d",
       "resource": {
         "resourceType": "ServiceRequest",
-        "id": "e8395ba4-a624-40dc-9adf-d84f61e851a5",
+        "id": "941f3feb-1c5d-47d2-8f8b-5a5151c2792d",
         "text": {
           "status": "generated",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">ServiceRequest: HIV screening</div>"
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">ServiceRequest: HIV antigen test</div>"
         },
         "authoredOn": "2026-10-19T12:00:00+01:00",
         "requisition": {
@@ -339,7 +339,7 @@
       "fullUrl": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5",
       "resource": {
         "resourceType": "Specimen",
-        "metadata": {
+        "meta": {
           "profile": [
             "https://fhir.nhs.uk/STU3/StructureDefinition/UKCore-Specimen"
           ]
@@ -384,7 +384,7 @@
       "fullUrl": "urn:uuid:c2a2a627-852f-4bda-ab7d-cbfa834928f0",
       "resource": {
         "resourceType": "Specimen",
-        "metadata": {
+        "meta": {
           "profile": [
             "https://fhir.nhs.uk/STU3/StructureDefinition/UKCore-Specimen"
           ]
@@ -429,7 +429,7 @@
       "fullUrl": "urn:uuid:64f44eb6-0d4a-46de-aa74-6d03397d1f6d",
       "resource": {
         "resourceType": "Specimen",
-        "metadata": {
+        "meta": {
           "profile": [
             "https://fhir.nhs.uk/STU3/StructureDefinition/UKCore-Specimen"
           ]
@@ -474,7 +474,7 @@
       "fullUrl": "urn:uuid:3b7fe8e2-9ad5-407c-974a-d1e544d374fe",
       "resource": {
         "resourceType": "Specimen",
-        "metadata": {
+        "meta": {
           "profile": [
             "https://fhir.nhs.uk/STU3/StructureDefinition/UKCore-Specimen"
           ]

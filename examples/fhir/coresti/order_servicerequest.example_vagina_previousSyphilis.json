@@ -39,6 +39,7 @@
       },
       "fullUrl": "urn:uuid:49d5b864-9a25-41f0-8011-926d12e9d9cf",
       "resource": {
+        "resourceType": "Patient",
         "id": "1d6efc98-78e7-4049-9d4f-e651a95d9727",
         "name": [
           {
@@ -83,13 +84,13 @@
         "method": "POST",
         "url": "ServiceRequest"
       },
-      "fullUrl": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5",
+      "fullUrl": "urn:uuid:941f3feb-1c5d-47d2-8f8b-5a5151c2792d",
       "resource": {
         "resourceType": "ServiceRequest",
-        "id": "e8395ba4-a624-40dc-9adf-d84f61e851a5",
+        "id": "941f3feb-1c5d-47d2-8f8b-5a5151c2792d",
         "text": {
           "status": "generated",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">ServiceRequest: HIV screening</div>"
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">ServiceRequest: HIV antigen test</div>"
         },
         "authoredOn": "2026-10-19T12:00:00+01:00",
         "requisition": {
@@ -130,7 +131,7 @@
         ],
         "specimen": [
           {
-            "reference": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5"
+            "reference": "urn:uuid:ac972168-cc6e-41b6-85ad-b81d31380bbf"
           }
         ],
         "subject": {
@@ -143,10 +144,10 @@
         "method": "POST",
         "url": "ServiceRequest"
       },
-      "fullUrl": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5",
+      "fullUrl": "urn:uuid:8909309c-1aec-48b1-a78c-3a900b13ce33",
       "resource": {
         "resourceType": "ServiceRequest",
-        "id": "e8395ba4-a624-40dc-9adf-d84f61e851a5",
+        "id": "8909309c-1aec-48b1-a78c-3a900b13ce33",
         "text": {
           "status": "generated",
           "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">ServiceRequest: Syphilis RPR Test</div>"
@@ -190,7 +191,7 @@
         ],
         "specimen": [
           {
-            "reference": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5"
+            "reference": "urn:uuid:ac972168-cc6e-41b6-85ad-b81d31380bbf"
           }
         ],
         "subject": {
@@ -263,10 +264,10 @@
         "method": "POST",
         "url": "ServiceRequest"
       },
-      "fullUrl": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5",
+      "fullUrl": "urn:uuid:7db4f9e4-7f44-4582-ac5b-9c18af44cc46",
       "resource": {
         "resourceType": "ServiceRequest",
-        "id": "e8395ba4-a624-40dc-9adf-d84f61e851a5",
+        "id": "7db4f9e4-7f44-4582-ac5b-9c18af44cc46",
         "text": {
           "status": "generated",
           "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">ServiceRequest: Neisseria gonorrhoeae nucleic acid assay</div>"
@@ -323,7 +324,7 @@
         "method": "POST",
         "url": "Specimen"
       },
-      "fullUrl": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5",
+      "fullUrl": "urn:uuid:ac972168-cc6e-41b6-85ad-b81d31380bbf",
       "resource": {
         "resourceType": "Specimen",
         "metadata": {
@@ -331,7 +332,7 @@
             "https://fhir.nhs.uk/STU3/StructureDefinition/UKCore-Specimen"
           ]
         },
-        "id": "e8395ba4-a624-40dc-9adf-d84f61e851a5",
+        "id": "ac972168-cc6e-41b6-85ad-b81d31380bbf",
         "text": {
           "status": "generated",
           "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Specimen: Capillary blood</div>"
