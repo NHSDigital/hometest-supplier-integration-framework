@@ -32,7 +32,7 @@ jobs:
       contents: read
     strategy:
       matrix:
-        example_type: ["hiv", "psa"]
+        example_type: ["hiv", "psa", "coresti"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
