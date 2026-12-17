@@ -39,6 +39,7 @@
       },
       "fullUrl": "urn:uuid:49d5b864-9a25-41f0-8011-926d12e9d9cf",
       "resource": {
+        "resourceType": "Patient",
         "id": "1d6efc98-78e7-4049-9d4f-e651a95d9727",
         "name": [
           {
@@ -102,12 +103,12 @@
           {
             "coding": [
               {
-                "code": "103693007",
-                "display": "Diagnostic procedure",
+                "code": "108252007",
+                "display": "Laboratory procedure",
                 "system": "http://snomed.info/sct"
               }
             ],
-            "text": "Diagnostic procedure"
+            "text": "Laboratory procedure"
           }
         ],
         "code": {
@@ -123,9 +124,11 @@
         "requester": {
           "reference": "urn:uuid:73889367-0349-4c7b-9f29-73bb1cf5cb22"
         },
-        "performer": {
+        "performer": [
+          {
           "reference": "urn:uuid:3be95115-cdb3-4093-964a-6ddd32528d86"
-        },
+          }
+        ],
         "specimen": [
           {
             "reference": "urn:uuid:c2a2a627-852f-4bda-ab7d-cbfa834928f0"
@@ -166,12 +169,12 @@
           {
             "coding": [
               {
-                "code": "103693007",
-                "display": "Diagnostic procedure",
+                "code": "108252007",
+                "display": "Laboratory procedure",
                 "system": "http://snomed.info/sct"
               }
             ],
-            "text": "Diagnostic procedure"
+            "text": "Laboratory procedure"
           }
         ],
         "code": {
@@ -187,9 +190,11 @@
         "requester": {
           "reference": "urn:uuid:73889367-0349-4c7b-9f29-73bb1cf5cb22"
         },
-        "performer": {
-          "reference": "urn:uuid:3be95115-cdb3-4093-964a-6ddd32528d86"
-        },
+        "performer": [
+          {
+            "reference": "urn:uuid:3be95115-cdb3-4093-964a-6ddd32528d86"
+          }
+        ],
         "specimen": [
           {
             "reference": "urn:uuid:c2a2a627-852f-4bda-ab7d-cbfa834928f0"
@@ -230,30 +235,32 @@
           {
             "coding": [
               {
-                "code": "103693007",
-                "display": "Diagnostic procedure",
+                "code": "108252007",
+                "display": "Laboratory procedure",
                 "system": "http://snomed.info/sct"
               }
             ],
-            "text": "Diagnostic procedure"
+            "text": "Laboratory procedure"
           }
         ],
         "code": {
           "coding": [
             {
               "code": "374971000119102",
-              "display": "Syphilis antibody screen EIA",
+              "display": "Syphilis antibody screen EIA (enzyme immunoassay)",
               "system": "http://snomed.info/sct"
             }
           ],
-          "text": "Syphilis antibody screen EIA"
+          "text": "Syphilis antibody screen EIA (enzyme immunoassay)"
         },
         "requester": {
           "reference": "urn:uuid:73889367-0349-4c7b-9f29-73bb1cf5cb22"
         },
-        "performer": {
-          "reference": "urn:uuid:3be95115-cdb3-4093-964a-6ddd32528d86"
-        },
+        "performer": [
+          {
+            "reference": "urn:uuid:3be95115-cdb3-4093-964a-6ddd32528d86"
+          }
+        ],
         "specimen": [
           {
             "reference": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5"
@@ -288,12 +295,12 @@
           {
             "coding": [
               {
-                "code": "103693007",
-                "display": "Diagnostic procedure",
+                "code": "108252007",
+                "display": "Laboratory procedure",
                 "system": "http://snomed.info/sct"
               }
             ],
-            "text": "Diagnostic procedure"
+            "text": "Laboratory procedure"
           }
         ],
         "code": {
@@ -309,9 +316,11 @@
         "requester": {
           "reference": "urn:uuid:73889367-0349-4c7b-9f29-73bb1cf5cb22"
         },
-        "performer": {
-          "reference": "urn:uuid:3be95115-cdb3-4093-964a-6ddd32528d86"
-        },
+        "performer": [
+          {
+            "reference": "urn:uuid:3be95115-cdb3-4093-964a-6ddd32528d86"
+          }
+        ],
         "specimen": [
           {
             "reference": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5"
@@ -345,7 +354,7 @@
           "bodySite": {
             "coding": [
               {
-                "code": "368209003",
+                "code": "20982000",
                 "display": "Capillary",
                 "system": "http://snomed.info/sct"
               }

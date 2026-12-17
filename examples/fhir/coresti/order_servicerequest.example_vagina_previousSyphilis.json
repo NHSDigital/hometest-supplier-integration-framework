@@ -102,12 +102,12 @@
           {
             "coding": [
               {
-                "code": "103693007",
-                "display": "Diagnostic procedure",
+                "code": "108252007",
+                "display": "Laboratory procedure",
                 "system": "http://snomed.info/sct"
               }
             ],
-            "text": "Diagnostic procedure"
+            "text": "Laboratory procedure"
           }
         ],
         "code": {
@@ -123,9 +123,11 @@
         "requester": {
           "reference": "urn:uuid:73889367-0349-4c7b-9f29-73bb1cf5cb22"
         },
-        "performer": {
+        "performer": [
+          {
           "reference": "urn:uuid:288ff156-40ed-46d0-b87d-42be6c7458cb"
-        },
+          }
+        ],
         "specimen": [
           {
             "reference": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5"
@@ -160,12 +162,12 @@
           {
             "coding": [
               {
-                "code": "103693007",
-                "display": "Diagnostic procedure",
+                "code": "108252007",
+                "display": "Laboratory procedure",
                 "system": "http://snomed.info/sct"
               }
             ],
-            "text": "Diagnostic procedure"
+            "text": "Laboratory procedure"
           }
         ],
         "code": {
@@ -181,9 +183,11 @@
         "requester": {
           "reference": "urn:uuid:73889367-0349-4c7b-9f29-73bb1cf5cb22"
         },
-        "performer": {
+        "performer": [
+          {
           "reference": "urn:uuid:288ff156-40ed-46d0-b87d-42be6c7458cb"
-        },
+          }
+        ],
         "specimen": [
           {
             "reference": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5"
@@ -218,12 +222,12 @@
           {
             "coding": [
               {
-                "code": "103693007",
-                "display": "Diagnostic procedure",
+                "code": "108252007",
+                "display": "Laboratory procedure",
                 "system": "http://snomed.info/sct"
               }
             ],
-            "text": "Diagnostic procedure"
+            "text": "Laboratory procedure"
           }
         ],
         "code": {
@@ -239,9 +243,11 @@
         "requester": {
           "reference": "urn:uuid:73889367-0349-4c7b-9f29-73bb1cf5cb22"
         },
-        "performer": {
+        "performer": [
+          {
           "reference": "urn:uuid:288ff156-40ed-46d0-b87d-42be6c7458cb"
-        },
+          }
+        ],
         "specimen": [
           {
             "reference": "urn:uuid:c2a2a627-852f-4bda-ab7d-cbfa834928f0"
@@ -276,12 +282,12 @@
           {
             "coding": [
               {
-                "code": "103693007",
-                "display": "Diagnostic procedure",
+                "code": "108252007",
+                "display": "Laboratory procedure",
                 "system": "http://snomed.info/sct"
               }
             ],
-            "text": "Diagnostic procedure"
+            "text": "Laboratory procedure"
           }
         ],
         "code": {
@@ -297,9 +303,11 @@
         "requester": {
           "reference": "urn:uuid:73889367-0349-4c7b-9f29-73bb1cf5cb22"
         },
-        "performer": {
+        "performer": [
+          {
           "reference": "urn:uuid:288ff156-40ed-46d0-b87d-42be6c7458cb"
-        },
+          }
+        ],
         "specimen": [
           {
             "reference": "urn:uuid:c2a2a627-852f-4bda-ab7d-cbfa834928f0"
@@ -333,7 +341,7 @@
           "bodySite": {
             "coding": [
               {
-                "code": "368209003",
+                "code": "20982000",
                 "display": "Capillary",
                 "system": "http://snomed.info/sct"
               }
