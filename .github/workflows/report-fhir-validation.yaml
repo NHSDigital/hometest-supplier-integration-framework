@@ -65,7 +65,7 @@ jobs:
     needs: generate
     strategy:
       matrix:
-        example_type: ["hiv", "psa"]
+        example_type: ["hiv", "psa", "coresti"]
     permissions:
       pull-requests: write
       issues: write
