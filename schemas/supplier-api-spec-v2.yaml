@@ -1568,7 +1568,6 @@ components:
           type: array
           description: Must contain exactly three entries — a DiagnosticReport, an Observation, and a Communication
           minItems: 3
-          maxItems: 3
           items:
             type: object
             required:
