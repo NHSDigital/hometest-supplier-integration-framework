@@ -263,7 +263,7 @@
         ],
         "specimen": [
           {
-            "reference": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5"
+            "reference": "urn:uuid:ac972168-cc6e-41b6-85ad-b81d31380bbf"
           }
         ],
         "subject": {
@@ -323,7 +323,7 @@
         ],
         "specimen": [
           {
-            "reference": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5"
+            "reference": "urn:uuid:ac972168-cc6e-41b6-85ad-b81d31380bbf"
           }
         ],
         "subject": {
@@ -336,7 +336,7 @@
         "method": "POST",
         "url": "Specimen"
       },
-      "fullUrl": "urn:uuid:e8395ba4-a624-40dc-9adf-d84f61e851a5",
+      "fullUrl": "urn:uuid:ac972168-cc6e-41b6-85ad-b81d31380bbf",
       "resource": {
         "resourceType": "Specimen",
         "meta": {
@@ -344,7 +344,7 @@
             "https://fhir.nhs.uk/STU3/StructureDefinition/UKCore-Specimen"
           ]
         },
-        "id": "e8395ba4-a624-40dc-9adf-d84f61e851a5",
+        "id": "ac972168-cc6e-41b6-85ad-b81d31380bbf",
         "text": {
           "status": "generated",
           "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Specimen: Capillary blood</div>"

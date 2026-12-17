@@ -327,7 +327,7 @@
       "fullUrl": "urn:uuid:ac972168-cc6e-41b6-85ad-b81d31380bbf",
       "resource": {
         "resourceType": "Specimen",
-        "metadata": {
+        "meta": {
           "profile": [
             "https://fhir.nhs.uk/STU3/StructureDefinition/UKCore-Specimen"
           ]
@@ -372,7 +372,7 @@
       "fullUrl": "urn:uuid:c2a2a627-852f-4bda-ab7d-cbfa834928f0",
       "resource": {
         "resourceType": "Specimen",
-        "metadata": {
+        "meta": {
           "profile": [
             "https://fhir.nhs.uk/STU3/StructureDefinition/UKCore-Specimen"
           ]
