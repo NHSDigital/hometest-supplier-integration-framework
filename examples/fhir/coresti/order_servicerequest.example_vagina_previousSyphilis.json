@@ -126,7 +126,7 @@
         },
         "performer": [
           {
-          "reference": "urn:uuid:288ff156-40ed-46d0-b87d-42be6c7458cb"
+            "reference": "urn:uuid:288ff156-40ed-46d0-b87d-42be6c7458cb"
           }
         ],
         "specimen": [
@@ -186,7 +186,7 @@
         },
         "performer": [
           {
-          "reference": "urn:uuid:288ff156-40ed-46d0-b87d-42be6c7458cb"
+            "reference": "urn:uuid:288ff156-40ed-46d0-b87d-42be6c7458cb"
           }
         ],
         "specimen": [
@@ -246,7 +246,7 @@
         },
         "performer": [
           {
-          "reference": "urn:uuid:288ff156-40ed-46d0-b87d-42be6c7458cb"
+            "reference": "urn:uuid:288ff156-40ed-46d0-b87d-42be6c7458cb"
           }
         ],
         "specimen": [
@@ -306,7 +306,7 @@
         },
         "performer": [
           {
-          "reference": "urn:uuid:288ff156-40ed-46d0-b87d-42be6c7458cb"
+            "reference": "urn:uuid:288ff156-40ed-46d0-b87d-42be6c7458cb"
           }
         ],
         "specimen": [

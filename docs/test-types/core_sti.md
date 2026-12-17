@@ -26,7 +26,7 @@ The HIV test component of the CoreSTI kit is identified using the code _`3167600
 
 HIV testing uses a blood sample, and so a reference to the 'Capillary Blood' Specimen is also included within the ServiceRequest.
 
-The blood sample is identifed using _`122554006` - Capillary blood specimen_ within the Specimen object.
+The blood sample is identified using _`122554006` - Capillary blood specimen_ within the Specimen object.
 
 ### Syphilis
 
@@ -50,7 +50,7 @@ For patients with a penis, a urine sample is requested using the code _`12257500
 
 Some patients will also be sent swabs for additional sites, depending on the answers they give during the HomeTest ordering journey. These additional swabs are for a throat swab and an anal swap.
 
-Throat swabs are identifed using the code _`258529004` - Throat swab_.
+Throat swabs are identified using the code _`258529004` - Throat swab_.
 
 Anal swaps are identified using the code _`258527002` - Anal swab_.
 
@@ -67,10 +67,9 @@ For patients with a penis, a urine sample is requested using the code _`12257500
 
 Some patients will also be sent swabs for additional sites, depending on the answers they give during the HomeTest ordering journey. These additional swabs are for a throat swab and an anal swap.
 
-Throat swabs are identifed using the code _`258529004` - Throat swab_.
+Throat swabs are identified using the code _`258529004` - Throat swab_.
 
 Anal swaps are identified using the code _`258527002` - Anal swab_.
-
 
 ### Summary
 
@@ -80,6 +79,7 @@ Anal swaps are identified using the code _`258527002` - Anal swab_.
 | Syphilis | `374971000119102` - Syphilis antibody screen EIA <br> **OR** <br> `19869000` - Rapid plasma reagin test | `122554006` - Capillary blood specimen |
 | Gonorrhoea | `398381009` -  Neisseria gonorrhoeae nucleic acid assay| `258520000` - Vaginal swab<br>`122575003` - Urine specimen<br>`258529004` - Throat swab<br>`258527002` - Anal swab |
 | Chlamydia  | `442487003` - Screening for Chlamydia trachomatis | `258520000` - Vaginal swab<br>`122575003` - Urine specimen<br>`258529004` - Throat swab<br>`258527002` - Anal swab |
+
 ---
 
 ## Mandatory fields (beyond base spec)
@@ -115,7 +115,6 @@ present in `ServiceRequest.specimen`. Suppliers must use it to determine the kit
 
 Specimens are referred to by references within the `ServiceRequest` for each test.
 The 'Specimen' is primarily identified using the `Specimen.code` field within the Specimen object. The `Specimen.bodySite` field is also included to give additional confirmation.
-
 
 ```json
 "collection": {
