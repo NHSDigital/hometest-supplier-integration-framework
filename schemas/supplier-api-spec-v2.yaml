@@ -217,7 +217,9 @@ paths:
           content:
             application/fhir+json:
               schema:
-                $ref: "#/components/schemas/FHIRServiceRequest"
+                oneOf:
+                - $ref: "#/components/schemas/FHIRServiceRequest"
+                - $ref: "#/components/schemas/FHIRTransactionBundle"
         "400":
           $ref: "#/components/responses/BadRequest"
         "422":
@@ -318,7 +320,9 @@ paths:
           content:
             application/fhir+json:
               schema:
-                $ref: "#/components/schemas/FHIRServiceRequest"
+                oneOf:
+                  - $ref: "#/components/schemas/FHIRServiceRequest"
+                  - $ref: "#/components/schemas/FHIRTransactionBundle"
         "400":
           $ref: "#/components/responses/BadRequest"
         "422":
@@ -347,16 +351,27 @@ paths:
               schema:
                 $ref: "#/components/schemas/FHIROperationOutcome"
               examples:
-                order_already_processed:
-                  summary: Order already processed
+                order_already_completed:
+                  summary: Order already completed
                   value:
                     resourceType: "OperationOutcome"
                     issue:
                       - severity: "error"
                         code: "business-rule"
                         details:
-                          text: "Order already processed"
-                        diagnostics: "The requested order has already been processed, and cannot be cancelled"
+                          text: "Order already completed"
+                        diagnostics: "The requested order has already been completed, and cannot be cancelled"
+                order_already_cancelled:
+                  summary: Order already cancelled
+                  value:
+                    resourceType: "OperationOutcome"
+                    issue:
+                      - severity: "error"
+                        code: "business-rule"
+                        details:
+                          text: "Order already cancelled"
+                        diagnostics: "The requested order has already been cancelled, and cannot be cancelled a second time"
+
 
   /results:
     get:
